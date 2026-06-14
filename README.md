@@ -7,8 +7,9 @@ A production-grade JavaScript runtime that executes JavaScript code with advance
 ✨ **Advanced Capabilities:**
 - **Timeout Protection**: Prevents infinite loops with configurable timeout (default: 30s)
 - **Large File Optimization**: Streams files > 100MB to avoid memory spikes
-- **Memory Limits**: Prevents runaway processes (4GB max per execution)
-- **Error Handling**: Detailed error messages with context
+- **Memory Limits**: Prevents runaway processes (4GB max heap per execution)
+- **Error Handling**: Detailed Node.js error messages with context
+- **AI Error Explanation**: Optional Gemini-powered runtime error analysis and corrected code suggestions
 - **Verbose Mode**: Optional diagnostics and execution details
 - **Multiple Input Methods**: File, stdin, or command-line code
 - **Node.js Validation**: Checks Node.js availability before execution
@@ -55,9 +56,19 @@ python3 run_js.py --timeout 10 --file script.js
 python3 run_js.py --verbose --file script.js
 ```
 
+**Enable Gemini AI error explanations:**
+```bash
+GEMINI_API_KEY=your_key python3 run_js.py --file script.js --explain
+```
+
+**Use a specific Gemini model:**
+```bash
+GEMINI_API_KEY=your_key python3 run_js.py --file script.js --explain --gemini-model gemini-1.0-mini
+```
+
 **Combine options:**
 ```bash
-python3 run_js.py --timeout 5 --verbose --code "for(let i=0;i<3;i++) console.log(i);"
+GEMINI_API_KEY=your_key python3 run_js.py --timeout 5 --verbose --explain --code "for(let i=0;i<3;i++) console.log(i);"
 ```
 
 ## Command-Line Options
@@ -67,6 +78,8 @@ python3 run_js.py --timeout 5 --verbose --code "for(let i=0;i<3;i++) console.log
 -c, --code CODE           JavaScript code string to execute directly
 -t, --timeout SECONDS     Execution timeout in seconds (default: 30s)
 -v, --verbose             Enable verbose output with diagnostics
+--explain                  Use Gemini AI to explain runtime errors and suggest fixes
+--gemini-model MODEL       Gemini model name to use for error explanations (default: gemini-1.0-mini)
 -h, --help                Show help message
 ```
 

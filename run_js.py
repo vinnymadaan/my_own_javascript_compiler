@@ -4,6 +4,7 @@ import sys
 import os
 from pathlib import Path
 from typing import Optional, Tuple
+from ai_explainer import explain_error
 
 # Constants for performance tuning
 DEFAULT_TIMEOUT = 30  # Default timeout in seconds (30s)
@@ -142,6 +143,11 @@ Examples:
         action="store_true",
         help="Enable verbose output (shows execution time and other diagnostics).",
     )
+    parser.add_argument(
+    "--ai-explain",
+    action="store_true",
+    help="Explain JavaScript runtime errors using Gemini AI."
+)
     
     args = parser.parse_args()
     
@@ -180,6 +186,26 @@ Examples:
         
         if return_code != 0:
             format_error_output(stderr, return_code)
+            
+            if args.ai_explain:
+                try:
+                    print("\n=== AI Error Explanation ===\n")
+
+                    explanation = explain_error(
+                        code,
+                        stderr.decode(
+                            "utf-8",
+                            errors="replace"
+                        )
+                    )
+
+                    print(explanation)
+
+                except Exception as e:
+                    print(
+                        f"\nFailed to get AI explanation: {e}",
+                        file=sys.stderr
+                    )
             return return_code
         
         return 0
